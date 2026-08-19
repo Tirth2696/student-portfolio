@@ -1,27 +1,30 @@
-import Header from "./components/Header";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Footer from "./components/Footer";
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./Pages/Home";
+import Projects from "./Components/Projects";
+import Contact from "./Pages/Contact";
+import About from "./Components/About";
+import Navbar from "./Components/Navbar";
+import NotFound from "./Pages/NotFound";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
   return (
-    <>
-      <Header
-        name="Tirth Panchal"
-        role="Computer Engineering Student"
+    <div className={darkMode ? "app dark" : "app"}>
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
       />
 
-      <About />
-
-      <Skills
-        skills={["HTML", "CSS", "JavaScript", "React", "Node.js"]}
-      />
-
-      <Projects />
-
-      <Footer />
-    </>
+      <Routes>
+<Route path="/" element={<Home />} />
+<Route path="/projects" element={<Projects />} />
+<Route path="/about" element={<About />} />
+<Route path="/contact" element={<Contact />} />
+      </Routes>
+    </div>
   );
 }
 

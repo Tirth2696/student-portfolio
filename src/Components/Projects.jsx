@@ -1,50 +1,75 @@
 function Projects() {
-  const projects = [
-    {
-      title: "Student Portfolio",
-      description:
-        "A personal portfolio website built using React with reusable components.",
-      tech: "React • Vite • CSS",
-    },
-    {
-      title: "Campus Management System",
-      description:
-        "A web application for managing college events and registrations.",
-      tech: "React • Node.js • MySQL",
-    },
-    {
-      title: "Customer Churn Analysis",
-      description:
-        "An exploratory data analysis project using Python and data science techniques.",
-      tech: "Python • Pandas • Matplotlib",
-    },
-  ];
-
   return (
-    <section id="projects">
-      <span className="section-tag">MY WORK</span>
+    <main>
+      <section id="projects">
+        <span className="section-tag">MY WORK</span>
 
-      <h2>Featured Projects</h2>
+        <h2>Featured Projects</h2>
 
-      <div className="project-grid">
-        {projects.map((project, index) => (
-          <div className="project-card" key={index}>
+        <p>
+          Here are some of the projects I have worked on using
+          modern web technologies.
+        </p>
+
+        <div className="project-grid">
+
+          <div className="project-card">
             <div className="project-top">
-              <span>PROJECT 0{index + 1}</span>
-              <span>↗</span>
+              <span>01</span>
+              <span>WEB</span>
             </div>
 
-            <h3>{project.title}</h3>
+            <h3>Portfolio Website</h3>
 
-            <p>{project.description}</p>
+            <p>
+              A modern responsive portfolio website created using
+              React and CSS.
+            </p>
 
             <div className="project-tech">
-              {project.tech}
+              React • CSS • JavaScript
             </div>
           </div>
-        ))}
-      </div>
-    </section>
+
+          <div className="project-card">
+            <div className="project-top">
+              <span>02</span>
+              <span>WEB</span>
+            </div>
+
+            <h3>E-Commerce Website</h3>
+
+            <p>
+              A responsive e-commerce interface with products,
+              navigation and modern UI design.
+            </p>
+
+            <div className="project-tech">
+              React • JavaScript • CSS
+            </div>
+          </div>
+
+          <div className="project-card">
+            <div className="project-top">
+              <span>03</span>
+              <span>APP</span>
+            </div>
+
+            <h3>Task Manager</h3>
+
+            <p>
+              A simple task management application with an
+              interactive and user-friendly interface.
+            </p>
+
+            <div className="project-tech">
+              React • useState • CSS
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
   );
 }
 
