@@ -1,4 +1,6 @@
+import Achievements from "../Components/Achievements";
 import About from "../Components/About";
+import Skills from "../Components/Skills";
 
 function Home() {
   return (
@@ -26,6 +28,8 @@ function Home() {
       </header>
 
       <About />
+      <Skills />
+      <Achievements />
     </>
   );
 }

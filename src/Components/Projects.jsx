@@ -1,73 +1,75 @@
+import { useEffect, useState } from "react";
+import LoadingSpinner from "../Components/LoadingSpinner";
+import ErrorMessage from "../Components/ErrorMessage";
+
 function Projects() {
+  const [repositories, setRepositories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("https://api.github.com/users/Tirth2696/repos")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch repositories");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setRepositories(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
   return (
     <main>
       <section id="projects">
         <span className="section-tag">MY WORK</span>
 
-        <h2>Featured Projects</h2>
+        <h2>GitHub Projects</h2>
 
         <p>
-          Here are some of the projects I have worked on using
-          modern web technologies.
+          Here are my projects fetched dynamically from GitHub.
         </p>
 
-        <div className="project-grid">
+        {loading && <LoadingSpinner />}
 
-          <div className="project-card">
-            <div className="project-top">
-              <span>01</span>
-              <span>WEB</span>
-            </div>
+        {error && <ErrorMessage message={error} />}
 
-            <h3>Portfolio Website</h3>
+        {!loading && !error && (
+          <div className="project-grid">
+            {repositories.map((repo) => (
+              <div className="project-card" key={repo.id}>
+                <div className="project-top">
+                  <span>GITHUB</span>
+                  <span>{repo.language || "CODE"}</span>
+                </div>
 
-            <p>
-              A modern responsive portfolio website created using
-              React and CSS.
-            </p>
+                <h3>{repo.name}</h3>
 
-            <div className="project-tech">
-              React • CSS • JavaScript
-            </div>
+                <p>
+                  {repo.description || "No description available."}
+                </p>
+
+                <div className="project-tech">
+                  ⭐ {repo.stargazers_count} Stars
+                </div>
+
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Repository →
+                </a>
+              </div>
+            ))}
           </div>
-
-          <div className="project-card">
-            <div className="project-top">
-              <span>02</span>
-              <span>WEB</span>
-            </div>
-
-            <h3>E-Commerce Website</h3>
-
-            <p>
-              A responsive e-commerce interface with products,
-              navigation and modern UI design.
-            </p>
-
-            <div className="project-tech">
-              React • JavaScript • CSS
-            </div>
-          </div>
-
-          <div className="project-card">
-            <div className="project-top">
-              <span>03</span>
-              <span>APP</span>
-            </div>
-
-            <h3>Task Manager</h3>
-
-            <p>
-              A simple task management application with an
-              interactive and user-friendly interface.
-            </p>
-
-            <div className="project-tech">
-              React • useState • CSS
-            </div>
-          </div>
-
-        </div>
+        )}
       </section>
     </main>
   );
